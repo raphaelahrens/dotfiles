@@ -13,7 +13,7 @@ $character
 
 command_timeout = 1000
 
-right_format = '$jobs$cmd_duration'
+right_format = '$jobs$cmd_duration$sudo$shlvl'
 
 # Inserts a blank line between shell prompts
 add_newline = false
@@ -65,3 +65,13 @@ format = '[$duration](bold yellow)'
 disabled = false
 [fill]
 symbol = ' '
+[sudo]
+format = "[$symbol]($style)"
+symbol = "🧙"
+style = "bold blue"
+allow_windows = false
+disabled = false
+[shlvl]
+format = '[\($shlvl\)]($style)'
+style = "bold blue"
+disabled = false
