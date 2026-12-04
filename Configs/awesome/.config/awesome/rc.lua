@@ -117,8 +117,8 @@ local awesomemenu = {
 
 
 local exitmenu = {
-   { "Shutdown", "/home/tant/bin/opBox-exit.sh halt" },
-   { "Reboot", "/home/tant/bin/opBox-exit.sh reboot" },
+   { "Shutdown", home .. "/bin/opBox-exit.sh halt" },
+   { "Reboot", home .. "/bin/opBox-exit.sh reboot" },
    { "Logout", function() awesome.quit() end}
 }
 
@@ -128,7 +128,6 @@ local mainmenu = awful.menu({ items = {
                                     { "Mail", "firefox -p Mail" },
                                     { "Editor", "gvim" },
                                     { "Keepass", "keepassxc" },
-                                    { "Liferea", "/usr/local/bin/quiterss" },
                                     { "awesome", awesomemenu, beautiful.awesome_icon },
                                     { "Exit", exitmenu }
                                   }
@@ -423,7 +422,7 @@ local globalkeys = gears.table.join(
               {description = "start or raise terminal", group = "awesome"}
              ),
     awful.key({ modkey, }, "v",
-              rc_lib.run_raise_as_master('/home/tant/bin/gvim', {class = 'gvim'}),
+              rc_lib.run_raise_as_master(home .. '/bin/gvim', {class = 'gvim'}),
               {description = "start or raise gvim", group = "awesome"}
              ),
     awful.key({ modkey, }, "b",
@@ -715,7 +714,16 @@ client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_n
 
 -- Autorun
 do
+<<<<<<< HEAD
     for _, cmd in pairs(oslib.autostart) do
+=======
+    local cmds ={
+        -- "/usr/local/bin/pidgin",
+        -- "/usr/local/bin/liferea"
+        "/usr/local/bin/keepassxc"
+    }
+    for _, cmd in pairs(cmds) do
+>>>>>>> 2d2435b (Fixed fix paths to home)
         awful.spawn(cmd)
     end
 end
